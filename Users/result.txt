@@ -1,0 +1,8 @@
+POST /user 201 {"Id": 1, "Login": "example_user"}
+POST /user 409 {"error": "duplicate login"}
+POST /user 400 {"error": "invalid input"}
+GET /user/1 200 {"Id": 1, "Login": "example_user"}
+PUT /user/1 200 {"Id": 1, "Login": "new_user"}
+GET /user/1 200 {"Id": 1, "Login": "new_user"}
+DELETE /user/1 200 {"deleted": 1}
+GET /user/1 404 {"error": "missing"}
