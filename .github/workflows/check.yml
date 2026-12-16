@@ -1,0 +1,19 @@
+name: Lab02
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: dotnet run --project Interfaces
+      - run: dotnet run --project Desk
+      - run: python Desk/check.py
+      - run: python Users/test_api.py
